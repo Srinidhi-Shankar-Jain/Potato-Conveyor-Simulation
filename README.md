@@ -35,3 +35,16 @@ and Factory I/O with the Siemens S7-PLCSIM driver.
 5. For a demo, select AUTO on all three conveyors, enable the line,
    and press **Start** on the HMI Overview. Watch the startup warning
    and the conveyors start in order C3 → C2 → C1.
+
+   ## Simulation tests
+
+| Test | Result |
+| --- | --- |
+| Automatic start and stop | Startup warning, C3 → C2 → C1 startup, and C1 → C2 → C3 shutdown worked. |
+| Manual operation | Local Start and Stop worked on all three conveyors. Holding Start while releasing Stop required a fresh Start command. |
+| Faults and emergency stops | Motor and motion faults, fault acknowledgement, and all four simulated emergency-stop inputs were checked. Releasing an emergency stop did not restart the line. |
+| Tank level control | The fill cycle switched at 3,000 L and 8,000 L. Analog scaling, invalid inputs, and invalid settings were checked. |
+| Digital I/O | All 18 digital input mappings and eight lamp outputs were checked in simulation. |
+| Integrated run | Factory I/O material flow worked through two fill, stop, drain, and restart cycles. |
+
+Exact timing measurements were deferred.
